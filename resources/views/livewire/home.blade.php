@@ -63,6 +63,8 @@ $projectCount = computed(fn() => Project::count());
              x-data="{
                 currentSlide: 0,
                 slides: [
+                    { image: '{{ asset('images/gallery/fieldwork-sept-2026/mine-site-overview.jpg') }}', alt: 'KMG officer monitoring across open mining landscape' },
+                    { image: '{{ asset('images/gallery/fieldwork-sept-2026/kmg-bakkie-road.jpg') }}', alt: 'KMG branded field bakkie mobilising to site' },
                     { image: '{{ asset('images/hero/team-water-sampling.jpg') }}', alt: 'KMG Environmental team conducting water quality sampling' },
                     { image: '{{ asset('images/gallery/team-fieldwork.jpg') }}', alt: 'KMG team performing environmental fieldwork' },
                     { image: '{{ asset('images/services/environmental-monitoring.jpg') }}', alt: 'Environmental monitoring equipment' },
@@ -206,8 +208,8 @@ $projectCount = computed(fn() => Project::count());
 
                 <!-- Image -->
                 <div class="relative">
-                    <img src="{{ asset('images/team.jpg') }}"
-                         alt="KMG Environmental Solutions team"
+                    <img src="{{ asset('images/gallery/fieldwork-sept-2026/field-data-capture.jpg') }}"
+                         alt="KMG Environmental officer recording noise monitoring data in the field"
                          class="w-full h-auto shadow-xl">
                 </div>
             </div>
@@ -542,10 +544,10 @@ $projectCount = computed(fn() => Project::count());
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 @php
                     $galleryImages = [
-                        ['src' => 'images/gallery/team-fieldwork.jpg', 'alt' => 'Team fieldwork'],
-                        ['src' => 'images/gallery/water-sampling-river.jpg', 'alt' => 'Water sampling'],
-                        ['src' => 'images/gallery/team-soil-sampling.jpg', 'alt' => 'Soil sampling'],
-                        ['src' => 'images/gallery/monitoring-coal-mine.jpg', 'alt' => 'Mining monitoring'],
+                        ['src' => 'images/gallery/fieldwork-sept-2026/soil-auger-sampling.jpg', 'alt' => 'Soil sampling'],
+                        ['src' => 'images/gallery/fieldwork-sept-2026/noise-meter-bakkie.jpg', 'alt' => 'Noise monitoring'],
+                        ['src' => 'images/gallery/fieldwork-sept-2026/stakeholder-presentation.jpg', 'alt' => 'Stakeholder engagement'],
+                        ['src' => 'images/gallery/fieldwork-sept-2026/waste-management-audit.jpg', 'alt' => 'Waste audit'],
                     ];
                 @endphp
                 @foreach($galleryImages as $image)
