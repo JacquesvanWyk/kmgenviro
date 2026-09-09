@@ -5,9 +5,9 @@ $navigation = [
     ['label' => 'Services', 'route' => 'services.index'],
     ['label' => 'Sectors & Projects', 'route' => 'sectors.index'],
     ['label' => 'Training & Events', 'route' => 'training.index'],
+    ['label' => 'Equipment Rental', 'route' => 'equipment.index'],
     ['label' => 'Resources', 'route' => 'resources', 'children' => [
         ['label' => 'Downloads', 'route' => 'resources'],
-        ['label' => 'Equipment Rental', 'route' => 'equipment.index'],
         ['label' => 'Gallery', 'route' => 'gallery'],
         // ['label' => 'Blog', 'route' => 'blog.index'], // Commented out for now
     ]],
@@ -74,8 +74,8 @@ $navigation = [
 </div>
 
 <header class="bg-white/95 backdrop-blur-sm border-b border-zinc-200 sticky top-0 z-50 shadow-sm" x-data="{ mobileMenuOpen: false }">
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="flex justify-between items-center h-20">
+    <div class="relative max-w-7xl mx-auto px-4">
+        <div class="flex items-center gap-4 h-20">
             <!-- Logo -->
             <div class="flex-shrink-0">
                 <a href="{{ route('home') }}" class="flex items-center group">
@@ -86,13 +86,13 @@ $navigation = [
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-6">
+            <nav class="hidden lg:flex items-center justify-end gap-5 xl:gap-7 ml-auto">
                 @foreach($navigation as $item)
                     @if(isset($item['children']))
                         <!-- Dropdown Menu -->
                         <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
                             <a href="{{ route($item['route']) }}"
-                               class="flex items-center gap-1 text-zinc-700 hover:text-green-600 font-semibold transition-colors {{ request()->routeIs($item['route'] . '*') ? 'text-green-600' : '' }}">
+                               class="flex items-center gap-1 whitespace-nowrap text-sm xl:text-base text-zinc-700 hover:text-green-600 font-semibold transition-colors {{ request()->routeIs($item['route'] . '*') ? 'text-green-600' : '' }}">
                                 {{ $item['label'] }}
                                 <svg class="w-4 h-4 transition-transform" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -118,7 +118,7 @@ $navigation = [
                         </div>
                     @else
                         <a href="{{ route($item['route']) }}"
-                           class="text-zinc-700 hover:text-green-600 font-semibold transition-colors {{ request()->routeIs($item['route']) ? 'text-green-600' : '' }}">
+                           class="whitespace-nowrap text-sm xl:text-base text-zinc-700 hover:text-green-600 font-semibold transition-colors {{ request()->routeIs($item['route']) ? 'text-green-600' : '' }}">
                             {{ $item['label'] }}
                         </a>
                     @endif
@@ -127,7 +127,7 @@ $navigation = [
 
             <!-- CTA Button (Desktop) -->
             <a href="{{ route('contact') }}"
-               class="hidden lg:inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded-lg transition-all shadow-lg shadow-green-600/20">
+               class="hidden lg:inline-flex absolute right-4 top-full -translate-y-3 items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded-lg transition-all shadow-lg shadow-green-600/20">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
@@ -135,8 +135,12 @@ $navigation = [
             </a>
 
             <!-- Mobile Menu Button -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen"
-                    class="lg:hidden p-2 text-zinc-700 hover:text-green-600 hover:bg-zinc-50 rounded-lg transition">
+            <button type="button"
+                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    :aria-expanded="mobileMenuOpen.toString()"
+                    aria-controls="mobile-navigation"
+                    aria-label="Toggle primary navigation"
+                    class="lg:hidden ml-auto p-2 text-zinc-700 hover:text-green-600 hover:bg-zinc-50 rounded-lg transition">
                 <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -155,6 +159,7 @@ $navigation = [
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 transform translate-y-0"
          x-transition:leave-end="opacity-0 transform -translate-y-2"
+         id="mobile-navigation"
          class="lg:hidden border-t border-zinc-200 bg-white"
          style="display: none;">
 

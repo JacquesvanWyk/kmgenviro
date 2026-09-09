@@ -1,23 +1,17 @@
 <?php
 
 use App\Mail\NewFormSubmission;
-use App\Models\Equipment;
-use App\Models\EquipmentCategory;
 use Illuminate\Support\Facades\Mail;
 
-use function Livewire\Volt\computed;
 use function Livewire\Volt\layout;
 use function Livewire\Volt\state;
 use function Livewire\Volt\title;
-use function Livewire\Volt\usesFileUploads;
 
 layout('components.layouts.public');
 title('Equipment Rental | Environmental & Scientific Equipment | KMG');
 
-usesFileUploads();
 
 state([
-    'activeCategory' => 'all',
     // Quote form fields
     'quoteName' => '',
     'quoteEmail' => '',
@@ -32,21 +26,6 @@ state([
     'openFaq' => null,
 ]);
 
-$categories = computed(fn () => EquipmentCategory::where('is_active', true)
-    ->withCount(['equipment' => fn ($q) => $q->where('is_available', true)])
-    ->orderBy('sort_order')
-    ->orderBy('name')
-    ->get()
-);
-
-$equipment = computed(fn () => Equipment::where('is_available', true)
-    ->with('equipmentCategory')
-    ->when($this->activeCategory !== 'all', fn ($q) => $q->whereHas('equipmentCategory', fn ($q) => $q->where('slug', $this->activeCategory))
-    )
-    ->orderBy('sort_order')
-    ->orderBy('name')
-    ->get()
-);
 
 $submitQuote = function () {
     $this->validate([
@@ -96,74 +75,120 @@ $resetQuoteForm = fn () => $this->quoteSubmitted = false;
 <x-slot:keywords>environmental equipment rental, scientific equipment hire, air quality monitor rental, noise meter hire, water sampling equipment, environmental monitoring equipment South Africa, laboratory equipment rental</x-slot:keywords>
 
 @php
-$categoryDetails = [
-    'water-monitoring' => [
-        'name' => 'Water Monitoring Equipment',
-        'icon' => 'water',
-        'description' => 'Used for groundwater assessments, WUL monitoring, borehole surveys, and surface water sampling programmes.',
-        'items' => [
-            ['name' => 'Water Level Meters (50m / 100m)', 'description' => 'Precision measurement of groundwater levels in boreholes and wells.', 'uses' => 'Groundwater monitoring, borehole surveys, WUL compliance'],
-            ['name' => 'Multiparameter Water Quality Meters', 'description' => 'Measure pH, EC, TDS, DO, temperature and more in a single device.', 'uses' => 'Water quality assessment, baseline studies, pollution monitoring'],
-            ['name' => 'pH / EC / TDS Meters', 'description' => 'Handheld meters for quick field measurements of water chemistry.', 'uses' => 'Rapid field screening, process monitoring'],
-            ['name' => 'Dissolved Oxygen Meters', 'description' => 'Accurate DO measurement for aquatic ecosystem assessment.', 'uses' => 'River health assessment, effluent monitoring'],
-            ['name' => 'Water Sampling Kits', 'description' => 'Complete kits for surface and groundwater sample collection.', 'uses' => 'Laboratory sample collection, baseline studies'],
-        ],
+$equipmentCatalogue = [
+    [
+        'name' => '6-in-1 Multiparameter Water Quality Meter',
+        'capability' => 'DO, pH, EC, TDS, salinity and temperature',
+        'application' => 'Borehole, surface water, effluent and potable-water monitoring',
+        'image' => 'multiparameter-water-quality-meter.png',
     ],
-    'air-quality' => [
-        'name' => 'Air Quality & Dust Monitoring',
-        'icon' => 'wind',
-        'description' => 'Professional instruments for ambient air quality assessment and dust fallout monitoring.',
-        'items' => [
-            ['name' => 'PM10 / PM2.5 Monitors', 'description' => 'Real-time particulate matter monitoring for air quality assessment.', 'uses' => 'AQA compliance, construction monitoring, health assessments'],
-            ['name' => 'Dust Fallout Buckets (ASTM D1739)', 'description' => 'Standard dust fallout collection units for long-term monitoring.', 'uses' => 'Mining operations, construction sites, industrial facilities'],
-            ['name' => 'Passive Gas Samplers', 'description' => 'Passive sampling devices for SO2, NO2, and other gases.', 'uses' => 'Ambient air quality, industrial emissions monitoring'],
-            ['name' => 'Stack Monitoring Accessories', 'description' => 'Equipment for point source emission measurements.', 'uses' => 'AEL compliance, emission inventories'],
-        ],
+    [
+        'name' => 'Borehole Water-Level Dip Meter – 100 m / 200 m',
+        'capability' => 'Static and dynamic water levels, drawdown',
+        'application' => 'Groundwater monitoring, borehole investigations and pumping tests',
+        'image' => 'borehole-water-level-dip-meter.jpeg',
     ],
-    'noise-vibration' => [
-        'name' => 'Noise & Vibration Monitoring',
-        'icon' => 'volume-2',
-        'description' => 'SANS-compliant noise measurement and logging equipment for environmental and occupational assessments.',
-        'items' => [
-            ['name' => 'Class 1 Sound Level Meters', 'description' => 'High-precision sound level measurement to SANS standards.', 'uses' => 'Environmental noise surveys, community complaints'],
-            ['name' => 'Noise Loggers', 'description' => 'Unattended long-term noise monitoring with data logging.', 'uses' => '24-hour noise assessments, baseline studies'],
-            ['name' => 'Personal Dosimeters', 'description' => 'Wearable noise exposure measurement devices.', 'uses' => 'Occupational noise exposure, MHSA compliance'],
-            ['name' => 'Vibration Meters', 'description' => 'Ground and structural vibration measurement equipment.', 'uses' => 'Blasting assessments, construction impact studies'],
-        ],
+    [
+        'name' => 'Groundwater Sampling Bailer',
+        'capability' => 'Collection of groundwater samples from boreholes',
+        'application' => 'Groundwater-quality monitoring and contamination investigations',
+        'image' => 'groundwater-sampling-bailer.jpeg',
     ],
-    'occupational-hygiene' => [
-        'name' => 'Occupational Hygiene Equipment',
-        'icon' => 'shield-check',
-        'description' => 'Professional instruments for workplace exposure assessment and health risk monitoring.',
-        'items' => [
-            ['name' => 'IAQ Monitors', 'description' => 'Indoor air quality monitors for CO2, temperature, humidity, and VOCs.', 'uses' => 'Office IAQ assessments, building commissioning'],
-            ['name' => 'Personal Sampling Pumps', 'description' => 'Calibrated pumps for personal exposure monitoring.', 'uses' => 'Dust exposure, chemical exposure assessments'],
-            ['name' => 'Multi-Gas Detectors', 'description' => 'Portable detectors for H2S, CO, O2, and LEL.', 'uses' => 'Confined space entry, hazardous area monitoring'],
-            ['name' => 'Heat Stress Monitors', 'description' => 'WBGT meters for heat stress risk assessment.', 'uses' => 'Mining operations, outdoor work assessment'],
-            ['name' => 'Light (Lux) Meters', 'description' => 'Illumination measurement for workplace lighting assessment.', 'uses' => 'Workplace lighting surveys, OHS compliance'],
-        ],
+    [
+        'name' => 'Complete Borehole Yield-Testing Trailer',
+        'capability' => 'Pump, flow measurement, discharge system and associated testing equipment',
+        'application' => 'Step-drawdown, constant-discharge, recovery and borehole yield tests',
+        'image' => 'borehole-yield-testing-trailer.jpeg',
     ],
-    'field-tools' => [
-        'name' => 'Soil, GPS & Field Tools',
-        'icon' => 'map-pin',
-        'description' => 'Essential field equipment for environmental site assessments and data collection.',
-        'items' => [
-            ['name' => 'GPS Survey Tools', 'description' => 'High-accuracy GPS units for environmental sampling locations.', 'uses' => 'Sample point recording, site mapping'],
-            ['name' => 'Soil Augers', 'description' => 'Manual and powered augers for soil sampling.', 'uses' => 'Soil contamination assessment, geotechnical surveys'],
-            ['name' => 'Core Samplers', 'description' => 'Soil core sampling equipment for profile analysis.', 'uses' => 'Soil science studies, contamination profiling'],
-            ['name' => 'Field Measuring Tools', 'description' => 'Measuring wheels, tapes, and survey equipment.', 'uses' => 'Site measurements, transect surveys'],
-        ],
+    [
+        'name' => 'Casella Type 1 Sound Level Meter',
+        'capability' => 'Precision Type/Class 1 noise measurements',
+        'application' => 'Environmental noise assessments, baseline surveys and compliance monitoring',
+        'image' => 'casella-type-1-sound-level-meter.jpg',
     ],
-    'field-kits' => [
-        'name' => 'Complete Field Kits',
-        'icon' => 'briefcase',
-        'description' => 'Pre-assembled equipment bundles for specific monitoring programmes at discounted rates.',
-        'items' => [
-            ['name' => 'Water Monitoring Kit', 'description' => 'Complete groundwater monitoring package with all essential equipment.', 'uses' => 'Baseline studies, WUL monitoring programmes'],
-            ['name' => 'Dust Monitoring Kit', 'description' => 'Everything needed for dust fallout monitoring programmes.', 'uses' => 'Mining, construction, industrial monitoring'],
-            ['name' => 'Noise Assessment Kit', 'description' => 'Full noise monitoring setup for environmental assessments.', 'uses' => 'EIA noise studies, community monitoring'],
-            ['name' => 'Hygiene Sampling Kit', 'description' => 'Occupational hygiene sampling equipment bundle.', 'uses' => 'Workplace exposure surveys, compliance audits'],
-        ],
+    [
+        'name' => 'Portable PM2.5 / PM10 Particle Counter',
+        'capability' => 'PM2.5 and PM10',
+        'application' => 'Ambient particulate and air-quality monitoring',
+        'image' => 'portable-particle-counter.png',
+    ],
+    [
+        'name' => 'Safewill Portable PM2.5 / PM10 Dust Monitor',
+        'capability' => 'PM2.5, PM10, GPS and associated environmental measurements',
+        'application' => 'Mining, construction, industrial and environmental dust monitoring',
+        'image' => 'safewill-portable-dust-monitor.jpg',
+    ],
+    [
+        'name' => 'Safewill Environmental Air Quality Monitoring Station',
+        'capability' => 'NO₂, SO₂, O₃, CO, VOC, PM2.5, PM10, TSP and meteorological parameters',
+        'application' => 'Comprehensive ambient air-quality monitoring',
+        'image' => 'safewill-air-quality-monitoring-station.jpg',
+    ],
+    [
+        'name' => 'Safewill ES60A Portable Multi-Gas / PID Detector',
+        'capability' => 'Multi-gas and VOC/PID monitoring',
+        'application' => 'Industrial, mining, landfill and contaminated-site investigations',
+        'image' => 'safewill-es60a-multi-gas-pid-detector.jpeg',
+    ],
+    [
+        'name' => 'Safewill Portable 6-in-1 Multi-Gas Detector',
+        'capability' => 'Multiple gases including combustible gases',
+        'application' => 'Mining, industrial and environmental gas monitoring',
+        'image' => 'safewill-6-in-1-multi-gas-detector.jpg',
+    ],
+    [
+        'name' => 'Wireless Anemometer / Weather Sensor',
+        'capability' => 'Wind speed and associated meteorological parameters',
+        'application' => 'Continuous meteorological monitoring supporting air-quality studies',
+        'image' => 'wireless-anemometer-weather-sensor.png',
+    ],
+    [
+        'name' => 'Portable Anemometer',
+        'capability' => 'Handheld wind speed; other parameters depending on unit',
+        'application' => 'Field meteorological, air-quality and dust surveys',
+        'image' => 'portable-anemometer.jpeg',
+    ],
+    [
+        'name' => 'Soil pH Meter',
+        'capability' => 'Soil pH and other parameters depending on model',
+        'application' => 'Agricultural, soil, rehabilitation and environmental assessments',
+        'image' => 'soil-ph-meter.png',
+    ],
+    [
+        'name' => 'Soil Auger and Soil Sample Bags',
+        'capability' => 'Manual collection of soil samples at different depths',
+        'application' => 'Soil profiling, agricultural and contaminated-land assessments',
+        'image' => 'soil-auger-and-sample-bags.jpeg',
+    ],
+    [
+        'name' => 'Adjustable Equipment Tripod',
+        'capability' => 'Stable, height-adjustable mounting platform for environmental monitoring instruments',
+        'application' => 'Mounting sound level meters, air-quality monitors, dust monitors, anemometers and other field monitoring equipment during surveys',
+        'image' => 'adjustable-equipment-tripod.jpg',
+    ],
+    [
+        'name' => 'Heat Stress Monitor',
+        'capability' => 'WBGT measurement for heat-stress risk assessment',
+        'application' => 'Mining operations and outdoor workplace assessments',
+        'image' => null,
+    ],
+    [
+        'name' => 'Light Level Meter',
+        'capability' => 'Workplace illumination measurement',
+        'application' => 'Workplace lighting surveys and OHS compliance',
+        'image' => null,
+    ],
+    [
+        'name' => 'Personal Dust Sampler',
+        'capability' => 'Personal airborne-dust exposure sampling',
+        'application' => 'Occupational dust exposure monitoring',
+        'image' => null,
+    ],
+    [
+        'name' => 'Personal Noise Dosimeter',
+        'capability' => 'Wearable personal noise-exposure measurement',
+        'application' => 'Occupational noise exposure monitoring',
+        'image' => null,
     ],
 ];
 @endphp
@@ -299,112 +324,63 @@ $categoryDetails = [
         </div>
     </section>
 
-    <!-- Equipment Categories Section -->
+    <!-- Equipment Catalogue Section -->
     <section class="py-24 bg-zinc-50">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-4xl md:text-5xl font-black text-zinc-950 mb-4">
+                <h2 class="text-4xl md:text-5xl font-black text-zinc-950 mb-4 text-balance">
                     Available Equipment
                 </h2>
-                <p class="text-xl text-zinc-600 max-w-3xl mx-auto">
-                    Browse our comprehensive range of environmental and scientific monitoring equipment.
+                <p class="text-xl text-zinc-600 max-w-3xl mx-auto text-pretty">
+                    Browse our environmental monitoring equipment and request the instruments your project needs.
                 </p>
             </div>
 
-            <!-- Category Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 mb-12">
-                <button wire:click="$set('activeCategory', 'all')"
-                        class="px-6 py-3 rounded-full font-semibold transition-all {{ $activeCategory === 'all' ? 'bg-green-500 text-zinc-950' : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200' }}">
-                    All Equipment
-                </button>
-                @foreach($categoryDetails as $slug => $details)
-                    <button wire:click="$set('activeCategory', '{{ $slug }}')"
-                            class="px-6 py-3 rounded-full font-semibold transition-all {{ $activeCategory === $slug ? 'bg-green-500 text-zinc-950' : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200' }}">
-                        {{ $details['name'] }}
-                    </button>
-                @endforeach
-            </div>
-
-            <!-- Equipment from Database -->
-            @if($this->equipment->count() > 0)
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-                    @foreach($this->equipment as $item)
-                        <div class="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-all border border-zinc-100 flex flex-col">
-                            @if($item->photo)
-                                <div class="aspect-video bg-zinc-100">
-                                    <img src="{{ Storage::url($item->photo) }}"
-                                         alt="{{ $item->name }}"
-                                         class="w-full h-full object-cover">
-                                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($equipmentCatalogue as $item)
+                    <article class="bg-white border border-zinc-200 flex flex-col" wire:key="equipment-{{ Str::slug($item['name']) }}">
+                        <div class="aspect-[4/3] bg-zinc-100 overflow-hidden">
+                            @if($item['image'])
+                                <img
+                                    src="{{ asset('images/equipment/'.$item['image']) }}"
+                                    alt="{{ $item['name'] }}"
+                                    class="w-full h-full object-contain p-4"
+                                    loading="lazy"
+                                >
                             @else
-                                <div class="aspect-video bg-gradient-to-br from-zinc-200 to-zinc-300 flex items-center justify-center">
+                                <div class="w-full h-full flex items-center justify-center" role="img" aria-label="{{ $item['name'] }}">
                                     <x-solar-icon name="settings" size="64" class="text-zinc-400" />
                                 </div>
                             @endif
-
-                            <div class="p-6 flex-grow flex flex-col">
-                                @if($item->equipmentCategory)
-                                    <span class="text-xs font-semibold text-green-600 uppercase tracking-wider mb-2">
-                                        {{ $item->equipmentCategory->name }}
-                                    </span>
-                                @endif
-
-                                <h3 class="text-xl font-bold text-zinc-950 mb-2">{{ $item->name }}</h3>
-
-                                @if($item->description)
-                                    <p class="text-zinc-600 text-sm mb-4 flex-grow line-clamp-3">
-                                        {{ Str::limit(strip_tags($item->description), 150) }}
-                                    </p>
-                                @endif
-
-                                <a href="#quote-form"
-                                   onclick="document.getElementById('equipmentNeeded').value = '{{ $item->name }}'"
-                                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-400 text-zinc-950 font-bold transition-colors">
-                                    <span>Request Quote</span>
-                                    <x-solar-icon name="arrow-right" size="20" />
-                                </a>
-                            </div>
                         </div>
-                    @endforeach
-                </div>
-            @else
-                <!-- Placeholder Equipment Categories when database is empty -->
-                @foreach($categoryDetails as $slug => $details)
-                    @if($activeCategory === 'all' || $activeCategory === $slug)
-                        <div class="mb-16" id="category-{{ $slug }}">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
-                                    <x-solar-icon name="settings" size="24" class="text-white" />
+
+                        <div class="p-6 flex flex-col gap-4 grow">
+                            <h3 class="text-xl font-bold text-zinc-950 text-balance">{{ $item['name'] }}</h3>
+
+                            <dl class="flex flex-col gap-4 grow">
+                                <div>
+                                    <dt class="font-semibold text-zinc-950">Main capability</dt>
+                                    <dd class="text-sm text-zinc-700">{{ $item['capability'] }}</dd>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-bold text-zinc-950">{{ $details['name'] }}</h3>
-                                    <p class="text-zinc-600">{{ $details['description'] }}</p>
+                                    <dt class="font-semibold text-zinc-950">Typical rental application</dt>
+                                    <dd class="text-sm text-zinc-700">{{ $item['application'] }}</dd>
                                 </div>
-                            </div>
+                            </dl>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                @foreach($details['items'] as $item)
-                                    <div class="bg-white rounded-lg p-6 border border-zinc-200 hover:border-green-500 hover:shadow-lg transition-all">
-                                        <div class="w-16 h-16 bg-zinc-100 rounded-lg flex items-center justify-center mb-4">
-                                            <x-solar-icon name="settings" size="32" class="text-zinc-400" />
-                                        </div>
-                                        <h4 class="font-bold text-zinc-950 mb-2">{{ $item['name'] }}</h4>
-                                        <p class="text-sm text-zinc-600 mb-3">{{ $item['description'] }}</p>
-                                        <p class="text-xs text-zinc-500 mb-4">
-                                            <span class="font-semibold">Typical uses:</span> {{ $item['uses'] }}
-                                        </p>
-                                        <a href="#quote-form"
-                                           class="inline-flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition-colors">
-                                            <span>Request Quote</span>
-                                            <x-solar-icon name="arrow-right" size="16" />
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </div>
+                            <button
+                                type="button"
+                                wire:click="$set('equipmentNeeded', @js($item['name']))"
+                                x-on:click="document.getElementById('quote-form').scrollIntoView({ behavior: 'smooth' })"
+                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 text-zinc-950 font-bold transition-colors"
+                            >
+                                <span>Request Quote</span>
+                                <x-solar-icon name="arrow-right" size="20" />
+                            </button>
                         </div>
-                    @endif
+                    </article>
                 @endforeach
-            @endif
+            </div>
         </div>
     </section>
 
@@ -560,25 +536,22 @@ $categoryDetails = [
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-zinc-700 mb-1">Equipment Required *</label>
-                            <select wire:model="equipmentNeeded" id="equipmentNeeded"
-                                    class="w-full px-4 py-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors">
-                                <option value="">Select equipment category or specify below</option>
-                                <option value="Water Level Meters">Water Level Meters</option>
-                                <option value="Multiparameter Water Quality Meters">Multiparameter Water Quality Meters</option>
-                                <option value="PM Air Quality Monitors">PM Air Quality Monitors</option>
-                                <option value="Dust Fallout Monitoring Kits">Dust Fallout Monitoring Kits</option>
-                                <option value="Noise Loggers">Noise Loggers</option>
-                                <option value="Sound Level Meters">Sound Level Meters</option>
-                                <option value="Multi-Gas Detectors">Multi-Gas Detectors</option>
-                                <option value="Personal Sampling Pumps">Personal Sampling Pumps</option>
-                                <option value="GPS Survey Tools">GPS Survey Tools</option>
-                                <option value="Complete Water Monitoring Kit">Complete Water Monitoring Kit</option>
-                                <option value="Complete Dust Monitoring Kit">Complete Dust Monitoring Kit</option>
-                                <option value="Complete Noise Assessment Kit">Complete Noise Assessment Kit</option>
-                                <option value="Other / Multiple Items">Other / Multiple Items (specify below)</option>
+                            <label for="equipmentNeeded" class="block text-sm font-medium text-zinc-700 mb-1">Equipment Required *</label>
+                            <select
+                                wire:model="equipmentNeeded"
+                                id="equipmentNeeded"
+                                required
+                                @error('equipmentNeeded') aria-invalid="true" aria-describedby="equipmentNeeded-error" @enderror
+                                class="w-full px-4 py-3 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"
+                            >
+                                <option value="">Select equipment</option>
+                                @foreach($equipmentCatalogue as $item)
+                                    <option value="{{ $item['name'] }}">{{ $item['name'] }}</option>
+                                @endforeach
                             </select>
-                            @error('equipmentNeeded') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                            @error('equipmentNeeded')
+                                <span id="equipmentNeeded-error" class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

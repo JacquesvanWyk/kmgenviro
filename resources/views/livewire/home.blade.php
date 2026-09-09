@@ -783,6 +783,61 @@ $projectCount = computed(fn() => Project::count());
         </div>
     </section>
 
+    <!-- Equipment Rental -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="relative bg-zinc-100 aspect-[4/3] overflow-hidden">
+                    <img
+                        src="{{ asset('images/equipment/safewill-air-quality-monitoring-station.jpg') }}"
+                        alt="Safewill environmental air quality monitoring station available for rental"
+                        class="w-full h-full object-contain p-8"
+                        loading="lazy"
+                    >
+                    <div class="absolute bottom-0 left-0 bg-green-500 px-5 py-3 font-bold text-zinc-950">
+                        19 instruments available
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-zinc-950 mb-6 text-balance">
+                        Professional Monitoring Equipment, Ready When You Are
+                    </h2>
+                    <p class="text-lg text-zinc-700 mb-8 leading-relaxed text-pretty">
+                        Rent calibrated water, air quality, gas, noise, weather, soil and occupational hygiene equipment for fieldwork across South Africa.
+                    </p>
+
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" aria-label="Equipment rental benefits">
+                        <li class="flex items-center gap-3 font-semibold text-zinc-800">
+                            <x-solar-icon name="verified-check" size="22" class="text-green-600 shrink-0" />
+                            Calibrated instruments
+                        </li>
+                        <li class="flex items-center gap-3 font-semibold text-zinc-800">
+                            <x-solar-icon name="delivery" size="22" class="text-green-600 shrink-0" />
+                            Nationwide delivery
+                        </li>
+                        <li class="flex items-center gap-3 font-semibold text-zinc-800">
+                            <x-solar-icon name="graduation-cap" size="22" class="text-green-600 shrink-0" />
+                            Operational guidance
+                        </li>
+                        <li class="flex items-center gap-3 font-semibold text-zinc-800">
+                            <x-solar-icon name="calendar" size="22" class="text-green-600 shrink-0" />
+                            Flexible rental periods
+                        </li>
+                    </ul>
+
+                    <a
+                        href="{{ route('equipment.index') }}"
+                        class="inline-flex items-center gap-3 px-8 py-4 text-lg font-bold text-zinc-950 bg-green-500 hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 transition-all"
+                    >
+                        <span>Browse Equipment Rentals</span>
+                        <x-solar-icon name="alt-arrow-right" size="24" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Strip -->
     <section class="py-16 bg-green-500">
         <div class="max-w-7xl mx-auto px-4">
