@@ -268,7 +268,7 @@ $topServices = ServiceCategory::where('is_active', true)
                 <div class="flex items-center gap-6">
                     <a href="{{ route('contact') }}" class="text-zinc-500 hover:text-green-400 transition-colors">Contact</a>
                     <span class="text-zinc-600">|</span>
-                    <span class="text-zinc-500">Developed by <a href="https://motionstack.design" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-green-400 transition-colors font-semibold">Motionstack</a></span>
+                    <span class="text-zinc-500">Developed by <a href="https://stats.motionstack.design/q/AEdlwVfHd" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-green-400 transition-colors font-semibold">Motionstack</a></span>
                     <span class="text-zinc-600">|</span>
                     <div class="flex items-center gap-2 text-zinc-500">
                         <span>Proudly</span>
