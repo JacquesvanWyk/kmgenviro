@@ -18,10 +18,20 @@ function rentalEquipmentNames(): array
         'Soil pH Meter',
         'Soil Auger and Soil Sample Bags',
         'Adjustable Equipment Tripod',
+        'Casella CEL-246 I.S. Sound Level Meter',
+        'Casella CEL-120/2 Acoustic Calibrator',
+        'Casella dBadge2 I.S. Personal Noise Dosimeter',
+        'Casella dBadge2 Three-Way Docking Station',
+        'Casella Apex2 I.S. Personal Air Sampling Pump',
+        'Casella Apex2 Single Docking Station',
+        'Casella Flow Detective Plus Calibrator',
+        'TSI Airflow 7545 Indoor Air Quality Meter',
+        'TSI VelociCalc 9515 Air Velocity Meter',
+        'Personal Particulate Monitor',
+        'X4 Leather Carrying Bag',
+        'X4 Single-Point Charger',
         'Heat Stress Monitor',
         'Light Level Meter',
-        'Personal Dust Sampler',
-        'Personal Noise Dosimeter',
     ];
 }
 
@@ -43,6 +53,18 @@ function rentalEquipmentImageNames(): array
         'soil-ph-meter.png',
         'soil-auger-and-sample-bags.jpeg',
         'adjustable-equipment-tripod.jpg',
+        'casella-cel-246-sound-level-meter.jpeg',
+        'casella-cel-120-2-acoustic-calibrator.jpeg',
+        'casella-dbadge2-personal-noise-dosimeter.jpeg',
+        'casella-dbadge2-three-way-docking-station.jpeg',
+        'casella-apex2-personal-air-sampling-pump.jpeg',
+        'casella-apex2-single-docking-station.jpeg',
+        'casella-flow-detective-plus-calibrator.jpeg',
+        'tsi-airflow-7545-indoor-air-quality-meter.jpeg',
+        'tsi-velocicalc-9515-air-velocity-meter.jpeg',
+        'personal-particulate-monitor.jpeg',
+        'x4-leather-carrying-bag.jpeg',
+        'x4-single-point-charger.jpeg',
     ];
 }
 
